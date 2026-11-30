@@ -8,5 +8,6 @@
   </Folder>
   <Project Path="Polinomi/Polinomi.vcxproj" Id="a4dd03e1-c0da-465d-b546-7951286dccba" />
   <Project Path="Postfiks/Postfiks.vcxproj" Id="a4766e60-c526-408a-95c5-9bb1737532cb" />
+  <Project Path="Sesta/Sesta.vcxproj" Id="7b3576ff-1c8e-408f-8d13-8503c2ed3e13" />
   <Project Path="Zad2/Zad2.vcxproj" Id="b2366a2a-ec4c-4751-93a0-b731bd5c83c3" />
 </Solution>
