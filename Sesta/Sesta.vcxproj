@@ -147,6 +147,10 @@
   <ItemGroup>
     <ClInclude Include="item.h" />
     <ClInclude Include="list.h" />
+    <ClInclude Include="receipt.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="racun1.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

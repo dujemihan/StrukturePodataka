@@ -3,6 +3,7 @@
 
 #include "list.h"
 #include "item.h"
+#include "receipt.h"
 
 #define PERROR(e) perror(__FUNCTION__ ": " e)
 
@@ -19,28 +20,9 @@ static void printItem(item* item)
 
 int main()
 {
-    node* items = newList();
+    receipt* receipt = NULL;
+    if (readReceiptFromFile("racun1.txt", &receipt))
+        return -1;
 
-    item itemA = {
-        .name = "Posebna",
-        .amount = 1,
-        .price = 2.99
-    };
-    item itemB = {
-        .name = "Gauda",
-        .amount = 3,
-        .price = 9.99
-    };
-    item itemC = {
-        .name = "ABC sir",
-        .amount = 1,
-        .price = 0.79
-    };
-
-    compare comparator = compareArticle;
-    insertElementAsc(items, &itemA, sizeof(itemA), comparator);
-    insertElementAsc(items, &itemB, sizeof(itemB), comparator);
-    insertElementAsc(items, &itemC, sizeof(itemC), comparator);
-
-    traverseList(items, printItem);
+    traverseList(receipt->articles, printItem);
 }

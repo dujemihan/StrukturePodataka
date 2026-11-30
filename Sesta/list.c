@@ -65,8 +65,6 @@ int insertElementAsc(node* head, void* const data, size_t size,
 		head = head->next;
 	}
 
-	if (head->data && ((item*)head->data)->name)
-		printf("Inserting %s after %s\n", ((item*)data)->name, ((item*)head->data)->name);
 	_insertElement(head, _new);
 
 	return 0;
