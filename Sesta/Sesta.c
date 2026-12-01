@@ -10,18 +10,29 @@
 struct ctx {
 	struct tm start;
 	struct tm end;
+	struct tm date;
 	char* name;
 	double total;
 	int amount;
 };
 
-static int compareDates(receipt const* r1, receipt const* r2, size_t size)
+static int compareDates(struct tm const* d1, struct tm const* d2)
 {
-	if (r1->date.tm_year != r2->date.tm_year)
-		return r1->date.tm_year - r2->date.tm_year;
-	if (r1->date.tm_mon != r2->date.tm_mon)
-		return r1->date.tm_mon - r2->date.tm_mon;
-	return r1->date.tm_mday - r2->date.tm_mday;
+	if (d1->tm_year != d2->tm_year)
+		return d1->tm_year - d2->tm_year;
+	if (d1->tm_mon != d2->tm_mon)
+		return d1->tm_mon - d2->tm_mon;
+	return d1->tm_mday - d2->tm_mday;
+}
+
+static int isDateInRange(struct tm const* start, struct tm const* end, struct tm const* date)
+{
+	return compareDates(start, date) <= 0 && compareDates(date, end) <= 0;
+}
+
+static int compareReceiptsByDate(receipt const* r1, receipt const* r2, size_t size)
+{
+	return compareDates(&r1->date, &r2->date);
 }
 
 static void printItem(item* item, void* context)
@@ -37,7 +48,7 @@ static void printReceipt(receipt* receipt, void* context)
 
 static void scanItem(item* item, struct ctx* ctx)
 {
-	if (strcmp(item->name, ctx->name) == 0) {
+	if (strcmp(item->name, ctx->name) == 0 && isDateInRange(&ctx->start, &ctx->end, &ctx->date)) {
 		ctx->total += item->price * item->amount;
 		ctx->amount += item->amount;
 	}
@@ -45,6 +56,7 @@ static void scanItem(item* item, struct ctx* ctx)
 
 static void scanReceiptForItem(receipt* receipt, struct ctx* ctx)
 {
+	ctx->date = receipt->date;
 	traverseList(receipt->articles, ctx, scanItem);
 }
 
@@ -67,7 +79,7 @@ int main()
 		if (err) {
 			fprintf(stderr, "Error reading receipt %s: %d\n", buffer, err);
 		} else {
-			insertElementAsc(receipts, r, sizeof(*r), compareDates);
+			insertElementAsc(receipts, r, sizeof(*r), compareReceiptsByDate);
 		}
 	}
 
@@ -79,6 +91,10 @@ int main()
 		fprintf(stderr, "Error reading input\n");
 		return -1;
 	}
+	printf("Enter start date (YYYY-MM-DD): ");
+	fscanf_s(stdin, "%d-%d-%d", &ctx.start.tm_year, &ctx.start.tm_mon, &ctx.start.tm_mday);
+	printf("Enter end date (YYYY-MM-DD): ");
+	fscanf_s(stdin, "%d-%d-%d", &ctx.end.tm_year, &ctx.end.tm_mon, &ctx.end.tm_mday);
 
 	buffer[strcspn(buffer, "\n")] = '\0';
 	ctx.name = _strdup(buffer);
