@@ -24,12 +24,13 @@ int readReceiptFromFile(char const* const filename, receipt** ret)
 
 	if (fgets(buffer, 512, fp) == NULL) {
 		printf("Racun nije u valjanom formatu");
-		return 1;
+		return INVALID_RECEIPT_FORMAT;
 	}
 
 	struct tm date;
 	if (sscanf_s(buffer, "%d-%d-%d", &date.tm_year, &date.tm_mon, &date.tm_mday) != 3) {
 		fprintf(stderr, "Datum nije u valjanom formatu\n");
+		return INVALID_RECEIPT_FORMAT;
 	}
 
 	*ret = calloc(1, sizeof(**ret));

@@ -4,6 +4,8 @@
 
 #include "list.h"
 
+#define INVALID_RECEIPT_FORMAT (-1)
+
 typedef struct receipt {
 	struct tm date;
 	node* articles;

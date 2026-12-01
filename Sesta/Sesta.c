@@ -21,8 +21,9 @@ static void printItem(item* item)
 int main()
 {
     receipt* receipt = NULL;
-    if (readReceiptFromFile("racun1.txt", &receipt))
-        return -1;
+    int ret = readReceiptFromFile("racun1.txt", &receipt);
+    if (ret)
+        return -ret;
 
     traverseList(receipt->articles, printItem);
 }
