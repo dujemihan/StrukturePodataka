@@ -32,7 +32,7 @@ int readReceiptFromFile(char const* const filename, receipt** ret)
 		return INVALID_RECEIPT_FORMAT;
 	}
 
-	struct tm date;
+	struct tm date = { 0 };
 	if (sscanf_s(buffer, "%d-%d-%d", &date.tm_year, &date.tm_mon, &date.tm_mday) != 3) {
 		fprintf(stderr, "Datum nije u valjanom formatu\n");
 		return INVALID_RECEIPT_FORMAT;

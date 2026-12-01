@@ -85,12 +85,12 @@ int freeList(node* head)
 	return n;
 }
 
-int traverseList(node* head, void (*action)(void*))
+int traverseList(node* head, void* context, void (*action)(void*, void*))
 {
 	int n = 0;
 
 	while (head->next) {
-		action(head->next->data);
+		action(head->next->data, context);
 		head = head->next;
 		n++;
 	}
