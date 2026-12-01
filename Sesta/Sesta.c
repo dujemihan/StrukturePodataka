@@ -7,10 +7,13 @@
 
 #define PERROR(e) perror(__FUNCTION__ ": " e)
 
-typedef int (*compare)(const void*, const void*, size_t);
-static int compareArticle(item const* a1, item const* a2, size_t size)
+static int compareDates(receipt const* r1, receipt const* r2, size_t size)
 {
-    return strcmp(a1->name, a2->name);
+	if (r1->date.tm_year != r2->date.tm_year)
+		return r1->date.tm_year - r2->date.tm_year;
+	if (r1->date.tm_mon != r2->date.tm_mon)
+		return r1->date.tm_mon - r2->date.tm_mon;
+	return r1->date.tm_mday - r2->date.tm_mday;
 }
 
 static void printItem(item* item)
@@ -18,12 +21,34 @@ static void printItem(item* item)
     printf("%s, %d kom, %.2lf\n", item->name, item->amount, item->price);
 }
 
+static void printReceipt(receipt* receipt)
+{
+	printf("Date: %d-%02d-%02d\n", receipt->date.tm_year, receipt->date.tm_mon, receipt->date.tm_mday);
+	traverseList(receipt->articles, printItem);
+}
+
 int main()
 {
-    receipt* receipt = NULL;
-    int ret = readReceiptFromFile("racun1.txt", &receipt);
-    if (ret)
-        return -ret;
+	FILE* fp = fopen("receipts.txt", "r");
+	if (!fp) {
+		PERROR("Couldn't open receipts list");
+		return -NO_RECEIPT_LIST;
+	}
 
-    traverseList(receipt->articles, printItem);
+	node* receipts = newList();
+	while (!feof(fp)) {
+		char buffer[512];
+		if (!fgets(buffer, 512, fp))
+			break;
+		buffer[strcspn(buffer, "\n")] = '\0';
+		receipt* r;
+		int err = readReceiptFromFile(buffer, &r);
+		if (err) {
+			fprintf(stderr, "Error reading receipt %s: %d\n", buffer, err);
+		} else {
+			insertElementAsc(receipts, r, sizeof(*r), compareDates);
+		}
+	}
+
+	traverseList(receipts, printReceipt);
 }

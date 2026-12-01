@@ -41,5 +41,7 @@
   </ItemGroup>
   <ItemGroup>
     <Text Include="racun1.txt" />
+    <Text Include="receipts.txt" />
+    <Text Include="racun2.txt" />
   </ItemGroup>
 </Project>

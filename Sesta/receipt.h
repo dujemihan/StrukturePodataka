@@ -5,6 +5,7 @@
 #include "list.h"
 
 #define INVALID_RECEIPT_FORMAT (-1)
+#define NO_RECEIPT_LIST	(-2)
 
 typedef struct receipt {
 	struct tm date;

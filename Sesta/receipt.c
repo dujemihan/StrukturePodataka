@@ -7,6 +7,8 @@
 #include "item.h"
 #include "receipt.h"
 
+#define PERROR(e) perror(__FUNCTION__ ": " e)
+
 static int compareArticle(item const* a1, item const* a2, size_t size)
 {
 	return strcmp(a1->name, a2->name);
@@ -18,7 +20,10 @@ int readReceiptFromFile(char const* const filename, receipt** ret)
 
 	errno_t err = fopen_s(&fp, filename, "r");
 	if (err)
+	{
+		PERROR("Failed to read receipt");
 		return err;
+	}
 
 	char buffer[512];
 
