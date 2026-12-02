@@ -10,10 +10,11 @@
 struct ctx {
 	struct tm start;
 	struct tm end;
-	struct tm date;
 	char* name;
+	double item_total;
+	int item_amount;
 	double total;
-	int amount;
+	int receipt_count;
 };
 
 static int compareDates(struct tm const* d1, struct tm const* d2)
@@ -48,16 +49,19 @@ static void printReceipt(receipt* receipt, void* context)
 
 static void scanItem(item* item, struct ctx* ctx)
 {
-	if (strcmp(item->name, ctx->name) == 0 && isDateInRange(&ctx->start, &ctx->end, &ctx->date)) {
-		ctx->total += item->price * item->amount;
-		ctx->amount += item->amount;
+	ctx->total += item->price * item->amount;
+	if (strcmp(item->name, ctx->name) == 0) {
+		ctx->item_total += item->price * item->amount;
+		ctx->item_amount += item->amount;
 	}
 }
 
 static void scanReceiptForItem(receipt* receipt, struct ctx* ctx)
 {
-	ctx->date = receipt->date;
-	traverseList(receipt->articles, ctx, scanItem);
+	if (isDateInRange(&ctx->start, &ctx->end, &receipt->date)) {
+		ctx->receipt_count++;
+		traverseList(receipt->articles, ctx, scanItem);
+	}
 }
 
 int main()
@@ -99,5 +103,6 @@ int main()
 	buffer[strcspn(buffer, "\n")] = '\0';
 	ctx.name = _strdup(buffer);
 	traverseList(receipts, &ctx, scanReceiptForItem);
-	printf("Total amount of %s: %d, Total price: %.2lf\n", ctx.name, ctx.amount, ctx.total);
+	printf("Total amount of %s: %d, Total price: %.2lf\n", ctx.name, ctx.item_amount, ctx.item_total);
+	printf("Number of receipts: %d, average receipt total: %.2lf\n", ctx.receipt_count, ctx.receipt_count ? ctx.total / ctx.receipt_count : 0.0);
 }
