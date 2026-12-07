@@ -6,6 +6,7 @@
   <Folder Name="/Prva/">
     <Project Path="Zad1/Zad1.vcxproj" Id="cde24e53-8f50-4ce3-be1c-4c1dc11225ce" />
   </Folder>
+  <Project Path="Direktoriji/Direktoriji.vcxproj" Id="9f680978-012d-4c20-aa39-1d0ddb94eeb1" />
   <Project Path="Polinomi/Polinomi.vcxproj" Id="a4dd03e1-c0da-465d-b546-7951286dccba" />
   <Project Path="Postfiks/Postfiks.vcxproj" Id="a4766e60-c526-408a-95c5-9bb1737532cb" />
   <Project Path="Sesta/Sesta.vcxproj" Id="7b3576ff-1c8e-408f-8d13-8503c2ed3e13" />
