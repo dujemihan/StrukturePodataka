@@ -12,7 +12,7 @@ struct directory {
 };
 
 directory* createRoot() {
-	return createDir("root", NULL);
+	return createDir("/", NULL);
 }
 
 directory* createDir(char const * const name, directory* parent) {
@@ -37,7 +37,7 @@ char* getDirPath(directory* dir) {
 		return NULL;
 
 	if (!dir->parent)
-		return _strdup(dir->name);
+		return calloc(1, sizeof(char));
 
 	char* parentPath = getDirPath(dir->parent);
 	char* path = calloc(strlen(parentPath) + strlen(dir->name) + 2, sizeof(*path));
@@ -95,7 +95,8 @@ directory* printChildren(directory* dir) {
 	}
 	directory* child = dir->subdir;
 	while (child) {
-		printf("%s\t", child->name);
+		if (child->parent)
+			printf("%s\t", child->name);
 		child = child->next;
 	}
 	fputc('\n', stdout);
