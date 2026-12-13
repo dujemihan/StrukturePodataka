@@ -11,6 +11,7 @@ int main()
 	
 	root = insertTree(root, 2);
 	root = insertTree(root, 3);
+	root = insertTree(root, 4);
 	root = insertTree(root, 7);
 
 	traverseInOrder(root, printNumber);
@@ -18,6 +19,8 @@ int main()
 	traversePreOrder(root, printNumber);
 	fputc('\n', stdout);
 	traversePostOrder(root, printNumber);
+	fputc('\n', stdout);
+	traverseLevelOrder(root, printNumber);
 	fputc('\n', stdout);
 
 	printf("2 is at %p\n3 is at %p\n4 is at %p\n",
