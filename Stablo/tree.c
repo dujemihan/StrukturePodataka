@@ -1,0 +1,77 @@
+#include <stdlib.h>
+#include <stdio.h>
+
+#include "tree.h"
+
+struct tree {
+	int value;
+	tree* left;
+	tree* right;
+};
+
+tree* insertTree(tree* root, int value)
+{
+	if (!root) {
+		root = calloc(1, sizeof(*root));
+		if (!root)
+			return NULL;
+		root->value = value;
+		return root;
+	}
+	else {
+		if (value < root->value) {
+			root->left = insertTree(root->left, value);
+		}
+		else {
+			root->right = insertTree(root->right, value);
+		}
+	}
+	return root;
+}
+
+tree* freeTree(tree* root)
+{
+	if (!root)
+		return NULL;
+
+	if (!root->left && !root->right) {
+		fprintf(stderr, "DEBUG: Freeing %d\n", root->value);
+		free(root);
+		return NULL;
+	}
+
+	freeTree(root->left);
+	freeTree(root->right);
+	fprintf(stderr, "DEBUG: Freeing %d\n", root->value);
+	free(root);
+	return NULL;
+}
+
+static tree* findMin(tree* root)
+{
+	if (!root)
+		return NULL;
+
+	if (!root->left)
+		return root;
+
+	return findMin(root->left);
+}
+
+int findMinValue(tree* root)
+{
+	return findMin(root)->value;
+}
+
+tree* findElement(tree* root, int value)
+{
+	if (!root)
+		return NULL;
+
+	if (value == root->value)
+		return root;
+	else if (value > root->value)
+		return findElement(root->right, value);
+	else
+		return findElement(root->left, value);
+}
