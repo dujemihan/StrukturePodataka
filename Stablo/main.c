@@ -3,6 +3,8 @@
 
 #include "tree.h"
 
+void printNumber(int num);
+
 int main()
 { 
 	tree* root = insertTree(NULL, 5);
@@ -11,6 +13,9 @@ int main()
 	root = insertTree(root, 3);
 	root = insertTree(root, 7);
 
+	traverseInOrder(root, printNumber);
+	fputc('\n', stdout);
+
 	printf("2 is at %p\n3 is at %p\n4 is at %p\n",
 		findElement(root, 2),
 		findElement(root, 3),
@@ -18,4 +23,9 @@ int main()
 
 	freeTree(root);
 	return 0;
+}
+
+void printNumber(int num)
+{
+	printf("%d\t", num);
 }

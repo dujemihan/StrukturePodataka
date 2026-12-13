@@ -75,3 +75,20 @@ tree* findElement(tree* root, int value)
 	else
 		return findElement(root->left, value);
 }
+
+int traverseInOrder(tree* root, void (callback)(int))
+{
+	if (!root)
+		return 0;
+
+	if (!root->left && !root->right) {
+		callback(root->value);
+		return 0;
+	}
+
+	traverseInOrder(root->left, callback);
+	callback(root->value);
+	traverseInOrder(root->right, callback);
+
+	return 0;
+}
