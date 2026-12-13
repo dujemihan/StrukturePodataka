@@ -92,3 +92,37 @@ int traverseInOrder(tree* root, void (callback)(int))
 
 	return 0;
 }
+
+int traversePreOrder(tree* root, void (callback)(int))
+{
+	if (!root)
+		return 0;
+
+	if (!root->left && !root->right) {
+		callback(root->value);
+		return 0;
+	}
+
+	callback(root->value);
+	traversePreOrder(root->left, callback);
+	traversePreOrder(root->right, callback);
+
+	return 0;
+}
+
+int traversePostOrder(tree* root, void (callback)(int))
+{
+	if (!root)
+		return 0;
+
+	if (!root->left && !root->right) {
+		callback(root->value);
+		return 0;
+	}
+
+	traversePostOrder(root->left, callback);
+	traversePostOrder(root->right, callback);
+	callback(root->value);
+
+	return 0;
+}

@@ -15,6 +15,10 @@ int main()
 
 	traverseInOrder(root, printNumber);
 	fputc('\n', stdout);
+	traversePreOrder(root, printNumber);
+	fputc('\n', stdout);
+	traversePostOrder(root, printNumber);
+	fputc('\n', stdout);
 
 	printf("2 is at %p\n3 is at %p\n4 is at %p\n",
 		findElement(root, 2),
