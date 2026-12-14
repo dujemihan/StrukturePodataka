@@ -1,5 +1,12 @@
 #pragma once
 
+//#define ENABLE_DEBUG
+#ifdef ENABLE_DEBUG
+#define DEBUG(fmt, ...) fprintf(stderr, "DEBUG: " fmt, __VA_ARGS__)
+#else
+#define DEBUG(fmt, ...)
+#endif
+
 typedef struct tree tree;
 
 tree* insertTree(tree* root, int value);

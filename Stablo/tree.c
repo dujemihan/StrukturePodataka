@@ -5,6 +5,7 @@
 
 struct tree {
 	int value;
+	int balFactor;
 	tree* left;
 	tree* right;
 };
@@ -20,23 +21,69 @@ static int height(tree* root)
 	return 1 + max(height(root->left), height(root->right));
 }
 
+static tree* rotateLeft(tree* oldRoot)
+{
+	tree* newRoot = oldRoot->right;
+	tree* orphan = newRoot->left;
+
+	newRoot->left = oldRoot;
+	oldRoot->right = orphan;
+
+	return newRoot;
+}
+
+static tree* rotateRight(tree* oldRoot)
+{
+	tree* newRoot = oldRoot->left;
+	tree* orphan = newRoot->right;
+
+	newRoot->right = oldRoot;
+	oldRoot->left = orphan;
+
+	return newRoot;
+}
+
 tree* insertTree(tree* root, int value)
 {
 	if (!root) {
+		DEBUG("Inserting % d\n", value);
 		root = calloc(1, sizeof(*root));
 		if (!root)
 			return NULL;
 		root->value = value;
 		return root;
 	}
+
+	if (value < root->value) {
+		root->left = insertTree(root->left, value);
+	}
 	else {
-		if (value < root->value) {
-			root->left = insertTree(root->left, value);
+		root->right = insertTree(root->right, value);
+	}
+	
+	root->balFactor = height(root->left) - height(root->right);
+	if (root->balFactor > 1) {
+		if (root->left->balFactor >= 0) {
+			DEBUG("%d has a left - left case\n", root->value);
+			root = rotateRight(root);
 		}
 		else {
-			root->right = insertTree(root->right, value);
+			DEBUG("%d has a left-right case\n", root->value);
+			root->left = rotateLeft(root->left);
+			root = rotateRight(root);
 		}
 	}
+	else if (root->balFactor < -1) {
+		if (root->right->balFactor <= 0) {
+			DEBUG("%d has a right-right case\n", root->value);
+			root = rotateLeft(root);
+		} else {
+			DEBUG("%d has a right-left case\n", root->value);
+			root->right = rotateRight(root->right);
+			root = rotateLeft(root);
+		}
+	}
+
 	return root;
 }
 
@@ -46,14 +93,14 @@ tree* freeTree(tree* root)
 		return NULL;
 
 	if (!root->left && !root->right) {
-		fprintf(stderr, "DEBUG: Freeing %d\n", root->value);
+		DEBUG("Freeing %d\n", root->value);
 		free(root);
 		return NULL;
 	}
 
 	freeTree(root->left);
 	freeTree(root->right);
-	fprintf(stderr, "DEBUG: Freeing %d\n", root->value);
+	DEBUG("Freeing %d\n", root->value);
 	free(root);
 	return NULL;
 }

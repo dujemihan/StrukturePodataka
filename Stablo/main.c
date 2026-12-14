@@ -7,12 +7,17 @@ void printNumber(int num);
 
 int main()
 { 
-	tree* root = insertTree(NULL, 5);
+	tree* root = insertTree(NULL, 50);
 	
-	root = insertTree(root, 2);
-	root = insertTree(root, 3);
-	root = insertTree(root, 4);
-	root = insertTree(root, 7);
+	root = insertTree(root, 20);
+	root = insertTree(root, 70);
+	root = insertTree(root, 60);
+	root = insertTree(root, 80);
+	root = insertTree(root, 90);
+	root = insertTree(root, 10);
+	root = insertTree(root, 30);
+	root = insertTree(root, 25);
+	root = insertTree(root, 85);
 
 	traverseInOrder(root, printNumber);
 	fputc('\n', stdout);
@@ -21,12 +26,6 @@ int main()
 	traversePostOrder(root, printNumber);
 	fputc('\n', stdout);
 	traverseLevelOrder(root, printNumber);
-	fputc('\n', stdout);
-
-	printf("2 is at %p\n3 is at %p\n4 is at %p\n",
-		findElement(root, 2),
-		findElement(root, 3),
-		findElement(root, 4));
 
 	freeTree(root);
 	return 0;
