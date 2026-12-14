@@ -10,6 +10,7 @@
 typedef struct tree tree;
 
 tree* insertElement(tree* root, int value);
+tree* deleteElement(tree* root, int value);
 tree* freeTree(tree* root);
 int findMinValue(tree* root);
 tree* findElement(tree* root, int value);

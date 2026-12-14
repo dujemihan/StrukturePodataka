@@ -5,6 +5,18 @@
 
 void printNumber(int num);
 
+static int doAllPrints(tree* root)
+{
+	traverseInOrder(root, printNumber);
+	fputc('\n', stdout);
+	traversePreOrder(root, printNumber);
+	fputc('\n', stdout);
+	traversePostOrder(root, printNumber);
+	fputc('\n', stdout);
+	traverseLevelOrder(root, printNumber);
+	fputs("------------------------------------\n", stdout);
+}
+
 int main()
 { 
 	tree* root = insertElement(NULL, 50);
@@ -18,14 +30,11 @@ int main()
 	root = insertElement(root, 30);
 	root = insertElement(root, 25);
 	root = insertElement(root, 85);
+	doAllPrints(root);
 
-	traverseInOrder(root, printNumber);
-	fputc('\n', stdout);
-	traversePreOrder(root, printNumber);
-	fputc('\n', stdout);
-	traversePostOrder(root, printNumber);
-	fputc('\n', stdout);
-	traverseLevelOrder(root, printNumber);
+	root = deleteElement(root, 50);
+	root = deleteElement(root, 60);
+	doAllPrints(root);
 
 	freeTree(root);
 	return 0;

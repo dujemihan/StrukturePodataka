@@ -43,24 +43,8 @@ static tree* rotateRight(tree* oldRoot)
 	return newRoot;
 }
 
-tree* insertElement(tree* root, int value)
+static tree* fixImbalances(tree* root)
 {
-	if (!root) {
-		DEBUG("Inserting % d\n", value);
-		root = calloc(1, sizeof(*root));
-		if (!root)
-			return NULL;
-		root->value = value;
-		return root;
-	}
-
-	if (value < root->value) {
-		root->left = insertElement(root->left, value);
-	}
-	else {
-		root->right = insertElement(root->right, value);
-	}
-	
 	root->balFactor = height(root->left) - height(root->right);
 	if (root->balFactor > 1) {
 		if (root->left->balFactor >= 0) {
@@ -77,7 +61,8 @@ tree* insertElement(tree* root, int value)
 		if (root->right->balFactor <= 0) {
 			DEBUG("%d has a right-right case\n", root->value);
 			root = rotateLeft(root);
-		} else {
+		}
+		else {
 			DEBUG("%d has a right-left case\n", root->value);
 			root->right = rotateRight(root->right);
 			root = rotateLeft(root);
@@ -85,6 +70,60 @@ tree* insertElement(tree* root, int value)
 	}
 
 	return root;
+}
+
+tree* insertElement(tree* root, int value)
+{
+	if (!root) {
+		DEBUG("Inserting %d\n", value);
+		root = calloc(1, sizeof(*root));
+		if (!root)
+			return NULL;
+		root->value = value;
+		return root;
+	}
+
+	if (value < root->value) {
+		root->left = insertElement(root->left, value);
+	}
+	else {
+		root->right = insertElement(root->right, value);
+	}
+	
+	return fixImbalances(root);
+}
+
+tree* deleteElement(tree* root, int value)
+{
+	if (!root)
+		return NULL;
+
+	if (value < root->value)
+		root->left = deleteElement(root->left, value);
+	else if (value > root->value)
+		root->right = deleteElement(root->right, value);
+	else {
+		if (!root->left) {
+			DEBUG("Deleting %d\n", root->value);
+			tree* right = root->right;
+			free(root);
+			return right;
+		}
+		else if (!root->right) {
+			DEBUG("Deleting %d\n", root->value);
+			tree* left = root->left;
+			free(root);
+			return left;
+		}
+
+		tree* successor = root->right;
+		while (successor->left)
+			successor = successor->left;
+
+		root->value = successor->value;
+		root->right = deleteElement(root->right, successor->value);
+	}
+	return fixImbalances(root);
 }
 
 tree* freeTree(tree* root)
