@@ -15,6 +15,8 @@ static int doAllPrints(tree* root)
 	fputc('\n', stdout);
 	traverseLevelOrder(root, printNumber);
 	fputs("------------------------------------\n", stdout);
+
+	return 0;
 }
 
 int main()
