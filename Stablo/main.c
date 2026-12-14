@@ -7,17 +7,17 @@ void printNumber(int num);
 
 int main()
 { 
-	tree* root = insertTree(NULL, 50);
+	tree* root = insertElement(NULL, 50);
 	
-	root = insertTree(root, 20);
-	root = insertTree(root, 70);
-	root = insertTree(root, 60);
-	root = insertTree(root, 80);
-	root = insertTree(root, 90);
-	root = insertTree(root, 10);
-	root = insertTree(root, 30);
-	root = insertTree(root, 25);
-	root = insertTree(root, 85);
+	root = insertElement(root, 20);
+	root = insertElement(root, 70);
+	root = insertElement(root, 60);
+	root = insertElement(root, 80);
+	root = insertElement(root, 90);
+	root = insertElement(root, 10);
+	root = insertElement(root, 30);
+	root = insertElement(root, 25);
+	root = insertElement(root, 85);
 
 	traverseInOrder(root, printNumber);
 	fputc('\n', stdout);

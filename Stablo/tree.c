@@ -43,7 +43,7 @@ static tree* rotateRight(tree* oldRoot)
 	return newRoot;
 }
 
-tree* insertTree(tree* root, int value)
+tree* insertElement(tree* root, int value)
 {
 	if (!root) {
 		DEBUG("Inserting % d\n", value);
@@ -55,10 +55,10 @@ tree* insertTree(tree* root, int value)
 	}
 
 	if (value < root->value) {
-		root->left = insertTree(root->left, value);
+		root->left = insertElement(root->left, value);
 	}
 	else {
-		root->right = insertTree(root->right, value);
+		root->right = insertElement(root->right, value);
 	}
 	
 	root->balFactor = height(root->left) - height(root->right);
