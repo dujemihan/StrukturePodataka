@@ -182,3 +182,28 @@ int traverseLevelOrder(tree* root, void (callback)(int))
 
 	return 0;
 }
+
+int replace(tree* root)
+{
+	if (!root)
+		return 0;
+
+	if (!root->left && !root->right) {
+		int tmp = root->value;
+		root->value = 0;
+		return tmp;
+	}
+
+	int tmp = root->value, newVal = 0;
+
+	newVal += replace(root->left);
+	if (root->left)
+		newVal += root->left->value;
+
+	newVal += replace(root->right);
+	if (root->right)
+		newVal += root->right->value;
+
+	root->value = newVal;
+	return tmp;
+}

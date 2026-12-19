@@ -39,6 +39,9 @@ int main()
 	tree* root = insert();
 	doAllPrints(root);
 
+	replace(root);
+	doAllPrints(root);
+
 	freeTree(root);
 	return 0;
 }
