@@ -105,78 +105,78 @@ tree* findElement(tree* root, int value)
 		return findElement(root->left, value);
 }
 
-int traverseInOrder(tree* root, void (callback)(int))
+int traverseInOrder(tree* root, void* ctx, void (callback)(int, void*))
 {
 	if (!root)
 		return 0;
 
 	if (!root->left && !root->right) {
-		callback(root->value);
+		callback(root->value, ctx);
 		return 0;
 	}
 
-	traverseInOrder(root->left, callback);
-	callback(root->value);
-	traverseInOrder(root->right, callback);
+	traverseInOrder(root->left, ctx, callback);
+	callback(root->value, ctx);
+	traverseInOrder(root->right, ctx, callback);
 
 	return 0;
 }
 
-int traversePreOrder(tree* root, void (callback)(int))
+int traversePreOrder(tree* root, void* ctx, void (callback)(int, void*))
 {
 	if (!root)
 		return 0;
 
 	if (!root->left && !root->right) {
-		callback(root->value);
+		callback(root->value, ctx);
 		return 0;
 	}
 
-	callback(root->value);
-	traversePreOrder(root->left, callback);
-	traversePreOrder(root->right, callback);
+	callback(root->value, ctx);
+	traversePreOrder(root->left, ctx, callback);
+	traversePreOrder(root->right, ctx, callback);
 
 	return 0;
 }
 
-int traversePostOrder(tree* root, void (callback)(int))
+int traversePostOrder(tree* root, void* ctx, void (callback)(int, void*))
 {
 	if (!root)
 		return 0;
 
 	if (!root->left && !root->right) {
-		callback(root->value);
+		callback(root->value, ctx);
 		return 0;
 	}
 
-	traversePostOrder(root->left, callback);
-	traversePostOrder(root->right, callback);
-	callback(root->value);
+	traversePostOrder(root->left, ctx, callback);
+	traversePostOrder(root->right, ctx, callback);
+	callback(root->value, ctx);
 
 	return 0;
 }
 
-static int executeLevel(tree* root, void (callback)(int), int level)
+static int executeLevel(tree* root, void* ctx, void (callback)(int, void*), int level)
 {
 	if (!root)
 		return 0;
 
 	if (level == 0)
-		callback(root->value);
+		callback(root->value, ctx);
 	else if (level > 0) {
-		executeLevel(root->left, callback, level - 1);
-		executeLevel(root->right, callback, level - 1);
+		executeLevel(root->left, ctx, callback, level - 1);
+		executeLevel(root->right, ctx, callback, level - 1);
 	}
 
 	return 0;
 }
 
-int traverseLevelOrder(tree* root, void (callback)(int))
+int traverseLevelOrder(tree* root, void* ctx, void (callback)(int, void*))
 {
 	int h = height(root);
 
 	for (int i = 0; i < h; i++) {
-		executeLevel(root, callback, i);
+		executeLevel(root, ctx, callback, i);
 		fputc('\n', stdout);
 	}
 

@@ -362,3 +362,5 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /Zad2/list.csv
+/Stablo2/original.txt
+/Stablo2/replaced.txt
